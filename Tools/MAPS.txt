@@ -1,0 +1,7 @@
+City maps for Magrathea
+
+Made from OpenStreetMap data, © OpenStreetMap contributors (https://www.openstreetmap.org/copyright). You can use them under the
+Open Database License (https://opendatacommons.org/licenses/odbl/1-0/). San Francisco's neighborhoods are DataSF's Analysis
+Neighborhoods, in the public domain (https://data.sfgov.org/d/j2bu-swwd). No photos were used to make them.
+
+They go in App/Cities. `zsh Tools/packs.sh get` puts them there.

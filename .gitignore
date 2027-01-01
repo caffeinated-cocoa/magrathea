@@ -1,0 +1,11 @@
+.build/
+Build/
+DerivedData/
+xcuserdata/
+.DS_Store
+*.xcuserstate
+__pycache__/
+# Who signs, on this Mac.
+Local.xcconfig
+# The city maps, about 700 MB. Tools/packs.sh gets them.
+App/Cities/

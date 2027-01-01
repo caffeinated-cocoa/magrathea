@@ -1,0 +1,131 @@
+# New cities. TITLE | REGION | note
+[US]
+Bay Area (see instructions); Santa Cruz (with Capitola, Aptos, Scotts Valley, Felton and Ben Lomond); Monterey (with Carmel-by-the-Sea, Pacific Grove, Seaside and Marina); Lake Tahoe (the whole basin, both states, plus Truckee and Northstar) | California (norcal)
+Maui (the island); Kauai (the island); Big Island (the island of Hawaii) | Hawaii
+Cape Cod (Barnstable County) | Massachusetts
+Stockton | California (norcal)
+San Luis Obispo; Paso Robles; Ventura; Santa Clarita; Palm Desert; Riverside; San Bernardino; Anaheim; Santa Ana; Irvine; Huntington Beach; Laguna Beach; Carlsbad | California (socal)
+Reno | Nevada
+Flagstaff; Sedona; Scottsdale | Arizona
+Salt Lake City; Park City; Provo; St. George; Moab | Utah
+Boulder; Aspen; Vail; Breckenridge | Colorado
+Jackson | Wyoming
+Bozeman | Montana
+Boise | Idaho
+Tacoma; Bellevue; Spokane | Washington
+Eugene; Bend | Oregon
+Anchorage (city bowl only if the boundary is enormous); Juneau (same) | Alaska
+Arlington; Plano; Galveston; Corpus Christi; McAllen | Texas
+Wichita | Kansas
+Des Moines | Iowa
+St. Paul | Minnesota
+Madison; Wisconsin Dells (with Lake Delton) | Wisconsin
+Grand Rapids; Ann Arbor; Traverse City | Michigan
+Cleveland; Cincinnati | Ohio
+Lexington | Kentucky
+Knoxville; Chattanooga; Gatlinburg (with Pigeon Forge) | Tennessee
+St. Louis; Branson | Missouri
+Little Rock | Arkansas
+Baton Rouge | Louisiana
+Biloxi; Jackson | Mississippi
+Birmingham; Huntsville; Gulf Shores (with Orange Beach) | Alabama
+Augusta | Georgia
+Myrtle Beach; Hilton Head Island; Greenville; Columbia | South Carolina
+Asheville; Greensboro; Durham; Wilmington | North Carolina
+Richmond; Norfolk; Williamsburg; Charlottesville | Virginia
+Annapolis; Ocean City | Maryland
+Pittsburgh; Allentown; Lancaster | Pennsylvania
+Newark; Atlantic City; Cape May | New Jersey
+Buffalo; Rochester; Albany | New York
+New Haven; Hartford | Connecticut
+Providence; Newport | Rhode Island
+Nantucket | Massachusetts
+Portland (title "Portland (Maine)", id PortlandMaine); Bar Harbor | Maine
+Burlington | Vermont
+Fort Lauderdale; West Palm Beach; Boca Raton; St. Petersburg; Clearwater; Sarasota; Fort Myers; Naples (title "Naples (Florida)", id NaplesFlorida); Daytona Beach; St. Augustine; Pensacola; Destin; Panama City Beach; Kissimmee; Walt Disney World (Lake Buena Vista and Bay Lake) | Florida
+[US, MORE]
+Montgomery; Mobile; Dothan; Tuscaloosa; Helena | Alabama
+Bullhead City; Surprise; Chandler; Buckeye | Arizona
+Bentonville; Fort Smith; Hot Springs; Springdale | Arkansas
+Ontario; Fullerton; El Monte; Roseville; Santa Fe Springs; West Covina; Palmdale; Modesto; Redding; Grover Beach; Pomona; Thousand Oaks; Temecula; Oxnard; Victorville; Visalia; Fontana; Folsom; Corona; Watsonville; San Juan Bautista; Big Sur; Boonville | California
+Westminster; Fort Collins; Cripple Creek; Grand Junction; Highlands Ranch | Colorado
+Stamford; Bridgeport | Connecticut
+Wilmington; Bear; Dover | Delaware
+Hallandale Beach; Hialeah; Boynton Beach; Tallahassee; Pompano Beach; Davie; Kendale Lakes; Gainesville; Lakeland; Largo; Coral Springs; Bradenton; Fort Walton Beach; Port St. Lucie; Lehigh Acres; Riverview; University; Melbourne; South Miami Heights; The Villages; Ocala; Miramar | Florida
+Macon-Bibb County; Columbus; Sandy Springs; Johns Creek; McDonough; Tucker; Kennesaw; Lawrenceville; Stockbridge; Douglasville; Stonecrest | Georgia
+Meridian | Idaho
+Schaumburg; Naperville; Wheeling; Lombard; Rockford; Joliet; Peoria; Bloomington; Waukegan; Springfield; West Chicago; Fairview Heights; Hinsdale; Tinley Park; Champaign; Elgin | Illinois
+South Bend; Fort Wayne; Lafayette; Munster; Evansville; Elkhart; Merrillville | Indiana
+Iowa City; Urbandale; Cedar Rapids; Davenport; Dubuque; Sioux City; Waterloo | Iowa
+Overland Park | Kansas
+Florence | Kentucky
+Lafayette; Bossier City; Lake Charles; Kenner | Louisiana
+Potomac; Columbia; Beltsville; Severn; Germantown; Frederick; Hagerstown | Maryland
+Chicopee; Peabody; Lexington; Worcester; Methuen Town; Framingham; Brockton | Massachusetts
+Sterling Heights; Romulus; Rochester Hills; Lansing; Farmington Hills; Kalamazoo; Flint | Michigan
+Bloomington; Rochester; Duluth; Brooklyn Park | Minnesota
+Vicksburg; Tunica Resorts | Mississippi
+Springfield; Maryland Heights; Columbia; Joplin | Missouri
+Billings | Montana
+Lincoln | Nebraska
+Portsmouth | New Hampshire
+Clifton; New Brunswick; Ramblewood; Paramus; Toms River; Westfield; Carlstadt; Erma; Whippany; Trenton | New Jersey
+East Meadow; East Farmingdale; Syracuse; Brentwood; Niagara Falls; Scarsdale; Centereach; New City | New York
+Winston-Salem; Fayetteville; Jacksonville; Greenville; Concord; Burlington | North Carolina
+Fargo; Grand Forks | North Dakota
+Dayton; Toledo; Akron; Sharonville; Westlake; Youngstown; Lyndhurst; Strongsville; Mason; Canton | Ohio
+Hillsboro; Salem; Medford | Oregon
+Progress; King of Prussia; Erie; Reading; State College; York; Carnot-Moon | Pennsylvania
+Warwick | Rhode Island
+Briarcliffe Acres; Florence; North Charleston; Little River; Rock Hill; Seven Oaks; Spartanburg | South Carolina
+Sioux Falls; Rapid City; Deadwood; Aberdeen | South Dakota
+Franklin; Clarksville; Murfreesboro | Tennessee
+The Woodlands; College Station; Laredo; Lewisville; Lubbock; Killeen; Amarillo; Odessa; Midland; New Braunfels; Brownsville; Frisco; Waco; San Marcos; Denton; Tyler; Round Rock; Longview; Southlake; Sugar Land | Texas
+Sandy; Layton; West Jordan; Sundance | Utah
+Annandale; Newport News; Bull Run; Herndon; Dale City; Innsbrook; Roanoke; Lynchburg; Chesapeake; Harrisonburg; Ivy | Virginia
+Kent; Martha Lake; Kennewick; Everett; Vancouver; Olympia; Bellingham; Wenatchee | Washington
+Appleton; Green Bay; Pewaukee | Wisconsin
+[ABROAD]
+Calgary; Banff; Quebec City; Ottawa; Victoria; Niagara Falls | Canada
+Guadalajara; Playa del Carmen; Tulum; Cozumel; Mazatlán; Ensenada; Oaxaca; San Miguel de Allende | Mexico
+Punta Cana; Santo Domingo | Dominican Republic
+Oranjestad | Aruba
+Charlotte Amalie | U.S. Virgin Islands
+San José (title "San José (Costa Rica)", id SanJoseCostaRica) | Costa Rica
+Panama City | Panama
+Medellín; Bogotá | Colombia
+Lima; Cusco | Peru
+Buenos Aires | Argentina
+Rio de Janeiro | Brazil
+Nice; Lyon | France
+Seville; Granada; Valencia; Palma | Spain
+Porto | Portugal
+Naples; Bologna; Siena | Italy
+Brussels; Bruges | Belgium
+Zurich; Lucerne; Geneva | Switzerland
+Salzburg | Austria
+Frankfurt; Hamburg | Germany
+Stockholm | Sweden
+Oslo | Norway
+Kraków; Warsaw | Poland
+Dubrovnik | Croatia
+Santorini | Greece
+Manchester; Oxford | England
+Glasgow | Scotland
+Galway | Ireland
+Tel Aviv; Jerusalem | Israel
+Dubai | United Arab Emirates
+Marrakech | Morocco
+Cape Town | South Africa
+Taipei | Taiwan
+Ho Chi Minh City; Hanoi | Vietnam
+Ubud | Indonesia
+Chiang Mai | Thailand
+Delhi | India
+Manila | Philippines
+Nikko; Nara; Hiroshima | Japan
+Melbourne | Australia
+Auckland; Queenstown | New Zealand
+Saint-Germain-en-Laye (with Poissy); Roissy-en-France | France
+Mitzpe Ramon | Israel
+Yelapa | Mexico

@@ -1,0 +1,414 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 71;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		010000000000000000000013 /* MagratheaKit in Frameworks */ = {isa = PBXBuildFile; productRef = 010000000000000000000012 /* MagratheaKit */; };
+		020000000000000000000013 /* MagratheaKit in Frameworks */ = {isa = PBXBuildFile; productRef = 020000000000000000000012 /* MagratheaKit */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		030000000000000000000021 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 010000000000000000000001 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 020000000000000000000005;
+			remoteInfo = "Magrathea iPhone";
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		010000000000000000000009 /* Magrathea.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; path = Magrathea.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		010000000000000000000014 /* Magrathea.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Magrathea.xcconfig; sourceTree = SOURCE_ROOT; };
+		020000000000000000000009 /* Magrathea.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; path = Magrathea.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		020000000000000000000014 /* Phone.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Phone.xcconfig; sourceTree = SOURCE_ROOT; };
+		030000000000000000000009 /* Magrathea iPhone Tests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; path = "Magrathea iPhone Tests.xctest"; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		020000000000000000000015 /* PBXFileSystemSynchronizedBuildFileExceptionSet */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Assets.xcassets,
+				Explorer.swift,
+				FullScreen.swift,
+				Home.swift,
+				MagratheaApp.swift,
+				PhotoMap.swift,
+				Viewer.swift,
+				ViewerInput.swift,
+				ViewerOrigin.swift,
+			);
+			target = 020000000000000000000005 /* Magrathea iPhone */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		010000000000000000000008 /* App */ = {isa = PBXFileSystemSynchronizedRootGroup; exceptions = (020000000000000000000015 /* PBXFileSystemSynchronizedBuildFileExceptionSet */, ); explicitFileTypes = {}; explicitFolders = (); path = App; sourceTree = "<group>"; };
+		020000000000000000000008 /* Phone */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = Phone; sourceTree = "<group>"; };
+		030000000000000000000008 /* PhoneTests */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = PhoneTests; sourceTree = "<group>"; };
+/* End PBXFileSystemSynchronizedRootGroup section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		01000000000000000000000C /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				010000000000000000000013 /* MagratheaKit in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		02000000000000000000000C /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				020000000000000000000013 /* MagratheaKit in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		03000000000000000000000C /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		010000000000000000000003 = {
+			isa = PBXGroup;
+			children = (
+				010000000000000000000008 /* App */,
+				020000000000000000000008 /* Phone */,
+				030000000000000000000008 /* PhoneTests */,
+				010000000000000000000014 /* Magrathea.xcconfig */,
+				020000000000000000000014 /* Phone.xcconfig */,
+				010000000000000000000004 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		010000000000000000000004 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				010000000000000000000009 /* Magrathea.app */,
+				020000000000000000000009 /* Magrathea.app */,
+				030000000000000000000009 /* Magrathea iPhone Tests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		010000000000000000000005 /* Magrathea */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 01000000000000000000000A /* Build configuration list for PBXNativeTarget "Magrathea" */;
+			buildPhases = (
+				01000000000000000000000B /* Sources */,
+				01000000000000000000000C /* Frameworks */,
+				01000000000000000000000D /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				010000000000000000000008 /* App */,
+			);
+			name = Magrathea;
+			packageProductDependencies = (
+				010000000000000000000012 /* MagratheaKit */,
+			);
+			productName = Magrathea;
+			productReference = 010000000000000000000009 /* Magrathea.app */;
+			productType = "com.apple.product-type.application";
+		};
+		020000000000000000000005 /* Magrathea iPhone */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 02000000000000000000000A /* Build configuration list for PBXNativeTarget "Magrathea iPhone" */;
+			buildPhases = (
+				02000000000000000000000B /* Sources */,
+				02000000000000000000000C /* Frameworks */,
+				02000000000000000000000D /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				010000000000000000000008 /* App */,
+				020000000000000000000008 /* Phone */,
+			);
+			name = "Magrathea iPhone";
+			packageProductDependencies = (
+				020000000000000000000012 /* MagratheaKit */,
+			);
+			productName = Magrathea;
+			productReference = 020000000000000000000009 /* Magrathea.app */;
+			productType = "com.apple.product-type.application";
+		};
+		030000000000000000000005 /* Magrathea iPhone Tests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 03000000000000000000000A /* Build configuration list for PBXNativeTarget "Magrathea iPhone Tests" */;
+			buildPhases = (
+				03000000000000000000000B /* Sources */,
+				03000000000000000000000C /* Frameworks */,
+				03000000000000000000000D /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				030000000000000000000020 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				030000000000000000000008 /* PhoneTests */,
+			);
+			name = "Magrathea iPhone Tests";
+			productName = "Magrathea iPhone Tests";
+			productReference = 030000000000000000000009 /* Magrathea iPhone Tests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		010000000000000000000001 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastUpgradeCheck = 2600;
+				TargetAttributes = {
+					030000000000000000000005 = {
+						TestTargetID = 020000000000000000000005;
+					};
+				};
+			};
+			buildConfigurationList = 010000000000000000000002 /* Build configuration list for PBXProject "Magrathea" */;
+			compatibilityVersion = "Xcode 16.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 010000000000000000000003;
+			packageReferences = (
+				010000000000000000000011 /* XCLocalSwiftPackageReference "." */,
+			);
+			productRefGroup = 010000000000000000000004 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				010000000000000000000005 /* Magrathea */,
+				020000000000000000000005 /* Magrathea iPhone */,
+				030000000000000000000005 /* Magrathea iPhone Tests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		01000000000000000000000D /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		02000000000000000000000D /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		03000000000000000000000D /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		01000000000000000000000B /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		02000000000000000000000B /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		03000000000000000000000B /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		030000000000000000000020 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 020000000000000000000005 /* Magrathea iPhone */;
+			targetProxy = 030000000000000000000021 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		010000000000000000000006 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_MODULES = YES;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_TESTABILITY = YES;
+				MACOSX_DEPLOYMENT_TARGET = 26.0;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		010000000000000000000007 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_MODULES = YES;
+				MACOSX_DEPLOYMENT_TARGET = 26.0;
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+			};
+			name = Release;
+		};
+		01000000000000000000000E /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 010000000000000000000014 /* Magrathea.xcconfig */;
+			buildSettings = {
+			};
+			name = Debug;
+		};
+		01000000000000000000000F /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 010000000000000000000014 /* Magrathea.xcconfig */;
+			buildSettings = {
+			};
+			name = Release;
+		};
+		02000000000000000000000E /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 020000000000000000000014 /* Phone.xcconfig */;
+			buildSettings = {
+			};
+			name = Debug;
+		};
+		02000000000000000000000F /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 020000000000000000000014 /* Phone.xcconfig */;
+			buildSettings = {
+			};
+			name = Release;
+		};
+		03000000000000000000000E /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.caffeinatedcocoa.Magrathea2.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_TARGET_NAME = "Magrathea iPhone";
+			};
+			name = Debug;
+		};
+		03000000000000000000000F /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.caffeinatedcocoa.Magrathea2.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_TARGET_NAME = "Magrathea iPhone";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		010000000000000000000002 /* Build configuration list for PBXProject "Magrathea" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				010000000000000000000006 /* Debug */,
+				010000000000000000000007 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		01000000000000000000000A /* Build configuration list for PBXNativeTarget "Magrathea" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				01000000000000000000000E /* Debug */,
+				01000000000000000000000F /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		02000000000000000000000A /* Build configuration list for PBXNativeTarget "Magrathea iPhone" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				02000000000000000000000E /* Debug */,
+				02000000000000000000000F /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		03000000000000000000000A /* Build configuration list for PBXNativeTarget "Magrathea iPhone Tests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				03000000000000000000000E /* Debug */,
+				03000000000000000000000F /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		010000000000000000000011 /* XCLocalSwiftPackageReference "." */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = .;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		010000000000000000000012 /* MagratheaKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = MagratheaKit;
+		};
+		020000000000000000000012 /* MagratheaKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = MagratheaKit;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 010000000000000000000001 /* Project object */;
+}

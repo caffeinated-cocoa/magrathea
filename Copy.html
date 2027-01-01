@@ -1,0 +1,728 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Magrathea copy</title>
+<style>
+:root { color-scheme: light dark; --line: light-dark(#0002, #fff2); --soft: light-dark(#6b6b70, #9d9da5); --box: light-dark(#fff, #1d1e26); --page: light-dark(#f5f5f7, #12131a); --edited: light-dark(#a3138a, #ff6fd8); }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); font: 15px/1.45 system-ui, sans-serif; }
+header { position: sticky; top: 0; z-index: 1; background: var(--page); border-bottom: 1px solid var(--line); }
+header > div, main { max-width: 1040px; margin: auto; padding: 14px 24px; }
+header > div { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
+h1 { font-size: 20px; margin: 0; }
+#count { flex: 1; color: var(--soft); }
+h2 { font-size: 17px; margin: 34px 0 4px; }
+p { max-width: 62ch; }
+.item { display: grid; grid-template-columns: 1fr 1.15fr 1.5fr; gap: 6px 22px; padding: 12px 0; border-top: 1px solid var(--line); align-items: start; }
+.where { color: var(--soft); font-size: 13px; padding-top: 7px; }
+.now { white-space: pre-line; padding-top: 6px; overflow-wrap: anywhere; }
+.edit { display: flex; gap: 8px; align-items: start; }
+textarea { flex: 1; min-width: 0; resize: vertical; field-sizing: content; font: inherit; color: inherit; background: var(--box); border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; }
+.edited textarea { border-color: var(--edited); }
+.edited .now { color: var(--soft); text-decoration: line-through; }
+button { font: inherit; padding: 6px 14px; border-radius: 8px; border: 1px solid var(--line); background: var(--box); color: inherit; cursor: pointer; }
+button.main { background: #0a6cff; border-color: transparent; color: #fff; font-weight: 600; }
+.undo { font-size: 13px; padding: 6px 10px; }
+:focus-visible { outline: 3px solid #0a84ff; outline-offset: 1px; }
+.only .item:not(.edited), .only section:not(:has(.edited)):not(.keep) { display: none; }
+dialog { width: min(680px, 92vw); border: 1px solid var(--line); border-radius: 14px; padding: 22px; background: var(--page); }
+dialog textarea { width: 100%; height: 45vh; field-sizing: fixed; margin: 12px 0; font: 13px/1.5 ui-monospace, monospace; }
+#notes { width: 100%; min-height: 110px; }
+@media (max-width: 760px) { .item { grid-template-columns: 1fr; } .where, .now { padding-top: 0; } }
+</style>
+<header><div>
+  <h1>Magrathea copy</h1>
+  <span id="count" role="status"></span>
+  <label><input type="checkbox" id="only"> Only my edits</label>
+  <button type="button" class="main" id="copy">Copy my edits</button>
+</div></header>
+<main>
+<p>Type over anything you’d like to change. Your edits are saved in this browser as you go. When you’re done, choose <b>Copy my edits</b> and paste them into our chat.</p>
+<p>Anything in {braces} is filled in by the app, so keep the braces and move them wherever you like. To remove something entirely, clear its box.</p>
+<section><h2>First launch</h2>
+<div class="item" data-key="welcome.title">
+  <div class="where" id="w-welcome.title">App name, under the icon</div>
+  <div class="now">Magrathea</div>
+  <div class="edit"><textarea rows="1" aria-labelledby="w-welcome.title" spellcheck="true">Magrathea</textarea>
+  <button type="button" class="undo" hidden>Undo</button></div>
+</div>
+<div class="item" data-key="welcome.body">
+  <div class="where" id="w-welcome.body">Under the name on Mac</div>
+  <div class="now">Rediscover photos from each city you’ve visited.</div>
+  <div class="edit"><textarea rows="1" aria-labelledby="w-welcome.body" spellcheck="true">Rediscover photos from each city you’ve visited.</textarea>
+  <button type="button" class="undo" hidden>Undo</button></div>
+</div>
+<div class="item" data-key="welcome.points">
+  <div class="where" id="w-welcome.points">Three lines under that on Mac, each with a symbol and its first word in bold</div>
+  <div class="now">Trips map your travels around the world.
+Adventures retrace your journeys across a city.
+Fog shows where to explore next.</div>
+  <div class="edit"><textarea rows="1" aria-labelledby="w-welcome.points" spellcheck="true">Trips map your travels around the world.
+Adventures retrace your journeys across a city.
+Fog shows where to explore next.</textarea>
+  <button type="button" class="undo" hidden>Undo</button></div>
+</div>
+<div class="item" data-key="welcome.connect">
+  <div class="where" id="w-welcome.connect">Button</div>
+  <div class="now">Allow Photos Access</div>
+  <div class="edit"><textarea rows="1" aria-labelledby="w-welcome.connect" spellcheck="true">Allow Photos Access</textarea>
+  <button type="button" class="undo" hidden>Undo</button></div>
+</div>
+<div class="item" data-key="welcome.settings">
+  <div class="where" id="w-welcome.settings">Button, if you said no to Photos access</div>
+  <div class="now">Open Settings</div>
+  <div class="edit"><textarea rows="1" aria-labelledby="w-welcome.settings" spellcheck="true">Open Settings</textarea>
+  <button type="button" class="undo" hidden>Undo</button></div>
+</div>
+<div class="item" data-key="welcome.privacy">
+  <div class="where" id="w-welcome.privacy">Small print on Mac</div>
+  <div class="now">Your photos never leave your Mac.</div>
+  <div class="edit"><textarea rows="1" aria-labelledby="w-welcome.privacy" spellcheck="true">Your photos never leave your Mac.</textarea>
+  <button type="button" class="undo" hidden>Undo</button></div>
+</div>
+<div class="item" data-key="welcome.permission">
+  <div class="where" id="w-welcome.permission">macOS asks for Photos access with this explanation</div>
+  <div class="now">Magrathea shows your photos on an interactive map. It does not modify anything in your Photos Library.</div>
+  <div class="edit"><textarea rows="1" aria-labelledby="w-welcome.permission" spellcheck="true">Magrathea shows your photos on an interactive map. It does not modify anything in your Photos Library.</textarea>
+  <button type="button" class="undo" hidden>Undo</button></div>
+</div></section>
+<section><h2>Sidebar</h2>
+<div class="item" data-key="sidebar.search">
+  <div class="where" id="w-sidebar.search">Placeholder in the search field</div>
+  <div class="now">Search</div>
+  <div class="edit"><textarea rows="1" aria-labelledby="w-sidebar.search" spellcheck="true">Search</textarea>
+  <button type="button" class="undo" hidden>Undo</button></div>
+</div>
+<div class="item" data-key="sidebar.explored">
+  <div class="where" id="w-sidebar.explored">Inside the ring, under the percentage</div>
+  <div class="now">Explored</div>
+  <div class="edit"><textarea rows="1" aria-labelledby="w-sidebar.explored" spellcheck="true">Explored</textarea>
+  <button type="button" class="undo" hidden>Undo</button></div>
+</div>
+<div class="item" data-key="sidebar.trips">
+  <div class="where" id="w-sidebar.trips">Under the city name on iPhone. Only the time range at home</div>
+  <div class="now">{8} trips • {Jul 2012 – Aug 2017}, or {2} trips • Past {2 Years}</div>
+  <div class="edit"><textarea rows="1" aria-labelledby="w-sidebar.trips" spellcheck="true">{8} trips • {Jul 2012 – Aug 2017}, or {2} trips • Past {2 Years}</textarea>
+  <button type="button" class="undo" hidden>Undo</button></div>
+</div>
+<div class="item" data-key="city.subtitle">
+  <div class="where" id="w-city.subtitle">Under a city’s name on Mac</div>
+  <div class="now">{1,284} photos • {May 2013 – Sep 2026}</div>
+  <div class="edit"><textarea rows="1" aria-labelledby="w-city.subtitle" spellcheck="true">{1,284} photos • {May 2013 – Sep 2026}</textarea>
+  <button type="button" class="undo" hidden>Undo</button></div>
+</div>
+<div class="item" data-key="city.viewTrips">
+  <div class="where" id="w-city.viewTrips">Below that city’s latest two trips</div>
+  <div class="now">View All {12} Trips</div>
+  <div class="edit"><textarea rows="1" aria-labelledby="w-city.viewTrips" spellcheck="true">View All {12} Trips</textarea>
+  <button type="button" class="undo" hidden>Undo</button></div>
+</div>
+<div class="item" data-key="city.also">
+  <div class="where" id="w-city.also">Below a trip with photos from a second place</div>
+  <div class="now">Also {Boston}</div>
+  <div class="edit"><textarea rows="1" aria-labelledby="w-city.also" spellcheck="true">Also {Boston}</textarea>
+  <button type="button" class="undo" hidden>Undo</button></div>
+</div>
+<div class="item" data-key="sidebar.ringHelp">
+  <div class="where" id="w-sidebar.ringHelp">Tooltip on the percentage</div>
+  <div class="now">Streets near where you’ve walked. Livelier areas count more.</div>
+  <div class="edit"><textarea rows="1" aria-labelledby="w-sidebar.ringHelp" spellcheck="true">Streets near where you’ve walked. Livelier areas count more.</textarea>
+  <button type="button" class="undo" hidden>Undo</button></div>
+</div>
+<div class="item" data-key="sidebar.noCity">
+  <div class="where" id="w-sidebar.noCity">When there’s no city on the map</div>
+  <div class="now">Choose a city</div>
+  <div class="edit"><textarea rows="1" aria-labelledby="w-sidebar.noCity" spellcheck="true">Choose a city</textarea>
+  <button type="button" class="undo" hidden>Undo</button></div>
+</div>
+<div class="item" data-key="sidebar.loading">
+  <div class="where" id="w-sidebar.loading">In the ring, while a city’s streets load</div>
+  <div class="now">Loading</div>
+  <div class="edit"><textarea rows="1" aria-labelledby="w-sidebar.loading" spellcheck="true">Loading</textarea>
+  <button type="button" class="undo" hidden>Undo</button></div>
+</div>
+<div class="item" data-key="sidebar.noPhotos">
+  <div class="where" id="w-sidebar.noPhotos">If no photos have locations</div>
+  <div class="now">No Photos</div>
+  <div class="edit"><textarea rows="1" aria-labelledby="w-sidebar.noPhotos" spellcheck="true">No Photos</textarea>
+  <button type="button" class="undo" hidden>Undo</button></div>
+</div>
+<div class="item" data-key="sidebar.cities">
+  <div class="where" id="w-sidebar.cities">First row at the top of the Mac sidebar</div>
+  <div class="now">Cities</div>
+  <div class="edit"><textarea rows="1" aria-labelledby="w-sidebar.cities" spellcheck="true">Cities</textarea>
+  <button type="button" class="undo" hidden>Undo</button></div>
+</div>
+<div class="item" data-key="sidebar.regions">
+  <div class="where" id="w-sidebar.regions">Headings. Also states and countries, depending on where you’ve been</div>
+  <div class="now">California, West, Midwest &amp; East, Latin America, Europe…</div>
+  <div class="edit"><textarea rows="1" aria-labelledby="w-sidebar.regions" spellcheck="true">California, West, Midwest &amp; East, Latin America, Europe…</textarea>
+  <button type="button" class="undo" hidden>Undo</button></div>
+</div>
+<div class="item" data-key="sidebar.elsewhere">
+  <div class="where" id="w-sidebar.elsewhere">Heading for whatever’s left</div>
+  <div class="now">Elsewhere</div>
+  <div class="edit"><textarea rows="1" aria-labelledby="w-sidebar.elsewhere" spellcheck="true">Elsewhere</textarea>
+  <button type="button" class="undo" hidden>Undo</button></div>
+</div>
+<div class="item" data-key="totals.cities">
+  <div class="where" id="w-totals.cities">At the top, zoomed out, on iPhone</div>
+  <div class="now">Cities</div>
+  <div class="edit"><textarea rows="1" aria-labelledby="w-totals.cities" spellcheck="true">Cities</textarea>
+  <button type="button" class="undo" hidden>Undo</button></div>
+</div>
+<div class="item" data-key="totals.trips">
+  <div class="where" id="w-totals.trips">Second row at the top of the Mac sidebar</div>
+  <div class="now">Trips</div>
+  <div class="edit"><textarea rows="1" aria-labelledby="w-totals.trips" spellcheck="true">Trips</textarea>
+  <button type="button" class="undo" hidden>Undo</button></div>
+</div>
+<div class="item" data-key="totals.adventures">
+  <div class="where" id="w-totals.adventures">Third row at the top of the Mac sidebar</div>
+  <div class="now">Adventures</div>
+  <div class="edit"><textarea rows="1" aria-labelledby="w-totals.adventures" spellcheck="true">Adventures</textarea>
+  <button type="button" class="undo" hidden>Undo</button></div>
+</div>
+<div class="item" data-key="totals.period">
+  <div class="where" id="w-totals.period">Above them, once another time is picked</div>
+  <div class="now">Past {2 Years}</div>
+  <div class="edit"><textarea rows="1" aria-labelledby="w-totals.period" spellcheck="true">Past {2 Years}</textarea>
+  <button type="button" class="undo" hidden>Undo</button></div>
+</div>
+<div class="item" data-key="trips.empty">
+  <div class="where" id="w-trips.empty">When the trips panel has no trips in the selected range</div>
+  <div class="now">No trips in this time range.</div>
+  <div class="edit"><textarea rows="1" aria-labelledby="w-trips.empty" spellcheck="true">No trips in this time range.</textarea>
+  <button type="button" class="undo" hidden>Undo</button></div>
+</div>
+<div class="item" data-key="trips.picked">
+  <div class="where" id="w-trips.picked">In a panel, after a click where a few trips pass</div>
+  <div class="now">{3} trips</div>
+  <div class="edit"><textarea rows="1" aria-labelledby="w-trips.picked" spellcheck="true">{3} trips</textarea>
+  <button type="button" class="undo" hidden>Undo</button></div>
+</div>
+<div class="item" data-key="trips.back">
+  <div class="where" id="w-trips.back">Back from a trip opened in a city’s full Trips list</div>
+  <div class="now">Back to Trips</div>
+  <div class="edit"><textarea rows="1" aria-labelledby="w-trips.back" spellcheck="true">Back to Trips</textarea>
+  <button type="button" class="undo" hidden>Undo</button></div>
+</div>
+<div class="item" data-key="trips.adventure">
+  <div class="where" id="w-trips.adventure">Back from an adventure opened from a trip</div>
+  <div class="now">Back to Trip</div>
+  <div class="edit"><textarea rows="1" aria-labelledby="w-trips.adventure" spellcheck="true">Back to Trip</textarea>
+  <button type="button" class="undo" hidden>Undo</button></div>
+</div>
+<div class="item" data-key="trips.photos">
+  <div class="where" id="w-trips.photos">Heading above the photos of a place on a trip</div>
+  <div class="now">Photos</div>
+  <div class="edit"><textarea rows="1" aria-labelledby="w-trips.photos" spellcheck="true">Photos</textarea>
+  <button type="button" class="undo" hidden>Undo</button></div>
+</div>
+<div class="item" data-key="trips.otherPlaces">
+  <div class="where" id="w-trips.otherPlaces">Photos from another place on the trip with no name</div>
+  <div class="now">Other Places</div>
+  <div class="edit"><textarea rows="1" aria-labelledby="w-trips.otherPlaces" spellcheck="true">Other Places</textarea>
+  <button type="button" class="undo" hidden>Undo</button></div>
+</div>
+<div class="item" data-key="adventures.empty">
+  <div class="where" id="w-adventures.empty">When the worldwide list is empty in the selected range</div>
+  <div class="now">No adventures in this time range.</div>
+  <div class="edit"><textarea rows="1" aria-labelledby="w-adventures.empty" spellcheck="true">No adventures in this time range.</textarea>
+  <button type="button" class="undo" hidden>Undo</button></div>
+</div>
+<div class="item" data-key="sidebar.now">
+  <div class="where" id="w-sidebar.now">End of a city’s dates, if you’ve been there this month</div>
+  <div class="now">{Jun 2010} – Now</div>
+  <div class="edit"><textarea rows="1" aria-labelledby="w-sidebar.now" spellcheck="true">{Jun 2010} – Now</textarea>
+  <button type="button" class="undo" hidden>Undo</button></div>
+</div>
+<div class="item" data-key="sidebar.credit">
+  <div class="where" id="w-sidebar.credit">Link at the bottom. OpenStreetMap requires a credit</div>
+  <div class="now">Streets © OpenStreetMap</div>
+  <div class="edit"><textarea rows="1" aria-labelledby="w-sidebar.credit" spellcheck="true">Streets © OpenStreetMap</textarea>
+  <button type="button" class="undo" hidden>Undo</button></div>
+</div>
+<div class="item" data-key="search.none">
+  <div class="where" id="w-search.none">When a search finds nothing</div>
+  <div class="now">No places found.</div>
+  <div class="edit"><textarea rows="1" aria-labelledby="w-search.none" spellcheck="true">No places found.</textarea>
+  <button type="button" class="undo" hidden>Undo</button></div>
+</div>
+<div class="item" data-key="panel.noPhotos">
+  <div class="where" id="w-panel.noPhotos">In a panel, when none of a place&#x27;s photos are from the time range</div>
+  <div class="now">No photos from the past {month}.</div>
+  <div class="edit"><textarea rows="1" aria-labelledby="w-panel.noPhotos" spellcheck="true">No photos from the past {month}.</textarea>
+  <button type="button" class="undo" hidden>Undo</button></div>
+</div>
+<div class="item" data-key="search.noPhotos">
+  <div class="where" id="w-search.noPhotos">When a date or a trip has no photos</div>
+  <div class="now">No photos found.</div>
+  <div class="edit"><textarea rows="1" aria-labelledby="w-search.noPhotos" spellcheck="true">No photos found.</textarea>
+  <button type="button" class="undo" hidden>Undo</button></div>
+</div>
+<div class="item" data-key="search.everywhere">
+  <div class="where" id="w-search.everywhere">Under a date, for photos from all over</div>
+  <div class="now">Everywhere</div>
+  <div class="edit"><textarea rows="1" aria-labelledby="w-search.everywhere" spellcheck="true">Everywhere</textarea>
+  <button type="button" class="undo" hidden>Undo</button></div>
+</div>
+<div class="item" data-key="search.photos">
+  <div class="where" id="w-search.photos">After the number in a result, for more than one</div>
+  <div class="now">photos</div>
+  <div class="edit"><textarea rows="1" aria-labelledby="w-search.photos" spellcheck="true">photos</textarea>
+  <button type="button" class="undo" hidden>Undo</button></div>
+</div>
+<div class="item" data-key="search.unnamed">
+  <div class="where" id="w-search.unnamed">A search result without a name</div>
+  <div class="now">Place</div>
+  <div class="edit"><textarea rows="1" aria-labelledby="w-search.unnamed" spellcheck="true">Place</textarea>
+  <button type="button" class="undo" hidden>Undo</button></div>
+</div></section>
+<section><h2>Adventures</h2>
+<div class="item" data-key="adventures.back">
+  <div class="where" id="w-adventures.back">Tooltip on the back button, from a day or from all of them</div>
+  <div class="now">Back</div>
+  <div class="edit"><textarea rows="1" aria-labelledby="w-adventures.back" spellcheck="true">Back</textarea>
+  <button type="button" class="undo" hidden>Undo</button></div>
+</div>
+<div class="item" data-key="adventures.atPlace">
+  <div class="where" id="w-adventures.atPlace">Heading in a place’s panel, above the days with photos there</div>
+  <div class="now">Adventures</div>
+  <div class="edit"><textarea rows="1" aria-labelledby="w-adventures.atPlace" spellcheck="true">Adventures</textarea>
+  <button type="button" class="undo" hidden>Undo</button></div>
+</div>
+<div class="item" data-key="adventures.viewAll">
+  <div class="where" id="w-adventures.viewAll">Button under the latest few, if there are more</div>
+  <div class="now">View All {24} Adventures</div>
+  <div class="edit"><textarea rows="1" aria-labelledby="w-adventures.viewAll" spellcheck="true">View All {24} Adventures</textarea>
+  <button type="button" class="undo" hidden>Undo</button></div>
+</div>
+<div class="item" data-key="adventures.loading">
+  <div class="where" id="w-adventures.loading">While finding days in your photos</div>
+  <div class="now">Finding adventures…</div>
+  <div class="edit"><textarea rows="1" aria-labelledby="w-adventures.loading" spellcheck="true">Finding adventures…</textarea>
+  <button type="button" class="undo" hidden>Undo</button></div>
+</div>
+<div class="item" data-key="adventures.week">
+  <div class="where" id="w-adventures.week">Date heading for the latest seven calendar days</div>
+  <div class="now">Past Week</div>
+  <div class="edit"><textarea rows="1" aria-labelledby="w-adventures.week" spellcheck="true">Past Week</textarea>
+  <button type="button" class="undo" hidden>Undo</button></div>
+</div>
+<div class="item" data-key="adventures.month">
+  <div class="where" id="w-adventures.month">Date heading for the preceding days</div>
+  <div class="now">Past Month</div>
+  <div class="edit"><textarea rows="1" aria-labelledby="w-adventures.month" spellcheck="true">Past Month</textarea>
+  <button type="button" class="undo" hidden>Undo</button></div>
+</div>
+<div class="item" data-key="adventures.date">
+  <div class="where" id="w-adventures.date">Recent dates</div>
+  <div class="now">Today, Yesterday, Last {Saturday}</div>
+  <div class="edit"><textarea rows="1" aria-labelledby="w-adventures.date" spellcheck="true">Today, Yesterday, Last {Saturday}</textarea>
+  <button type="button" class="undo" hidden>Undo</button></div>
+</div></section>
+<section><h2>Reading your library</h2>
+<div class="item" data-key="progress.loading">
+  <div class="where" id="w-progress.loading">In the ring at launch and while photos are read</div>
+  <div class="now">Loading</div>
+  <div class="edit"><textarea rows="1" aria-labelledby="w-progress.loading" spellcheck="true">Loading</textarea>
+  <button type="button" class="undo" hidden>Undo</button></div>
+</div>
+<div class="item" data-key="progress.reading">
+  <div class="where" id="w-progress.reading">Under it, during the first scan</div>
+  <div class="now">{5,000} of {80,000} photos</div>
+  <div class="edit"><textarea rows="1" aria-labelledby="w-progress.reading" spellcheck="true">{5,000} of {80,000} photos</textarea>
+  <button type="button" class="undo" hidden>Undo</button></div>
+</div>
+<div class="item" data-key="progress.opening">
+  <div class="where" id="w-progress.opening">Under a city’s name on iPhone, while photos are read</div>
+  <div class="now">Loading Photos</div>
+  <div class="edit"><textarea rows="1" aria-labelledby="w-progress.opening" spellcheck="true">Loading Photos</textarea>
+  <button type="button" class="undo" hidden>Undo</button></div>
+</div>
+<div class="item" data-key="progress.updating">
+  <div class="where" id="w-progress.updating">In the same place, as the scan finishes</div>
+  <div class="now">Updating Map</div>
+  <div class="edit"><textarea rows="1" aria-labelledby="w-progress.updating" spellcheck="true">Updating Map</textarea>
+  <button type="button" class="undo" hidden>Undo</button></div>
+</div>
+<div class="item" data-key="error.title">
+  <div class="where" id="w-error.title">Alert title if the library can’t be read. macOS supplies the details</div>
+  <div class="now">Couldn’t update your map</div>
+  <div class="edit"><textarea rows="1" aria-labelledby="w-error.title" spellcheck="true">Couldn’t update your map</textarea>
+  <button type="button" class="undo" hidden>Undo</button></div>
+</div>
+<div class="item" data-key="error.retry">
+  <div class="where" id="w-error.retry">Alert button</div>
+  <div class="now">Try Again</div>
+  <div class="edit"><textarea rows="1" aria-labelledby="w-error.retry" spellcheck="true">Try Again</textarea>
+  <button type="button" class="undo" hidden>Undo</button></div>
+</div>
+<div class="item" data-key="error.cancel">
+  <div class="where" id="w-error.cancel">Alert button</div>
+  <div class="now">Cancel</div>
+  <div class="edit"><textarea rows="1" aria-labelledby="w-error.cancel" spellcheck="true">Cancel</textarea>
+  <button type="button" class="undo" hidden>Undo</button></div>
+</div></section>
+<section><h2>Time slider</h2>
+<div class="item" data-key="fog.past">
+  <div class="where" id="w-fog.past">Small first line beside the slider</div>
+  <div class="now">Past</div>
+  <div class="edit"><textarea rows="1" aria-labelledby="w-fog.past" spellcheck="true">Past</textarea>
+  <button type="button" class="undo" hidden>Undo</button></div>
+</div>
+<div class="item" data-key="fog.month">
+  <div class="where" id="w-fog.month">Second line</div>
+  <div class="now">Month</div>
+  <div class="edit"><textarea rows="1" aria-labelledby="w-fog.month" spellcheck="true">Month</textarea>
+  <button type="button" class="undo" hidden>Undo</button></div>
+</div>
+<div class="item" data-key="fog.sixMonths">
+  <div class="where" id="w-fog.sixMonths">Second line</div>
+  <div class="now">6 Months</div>
+  <div class="edit"><textarea rows="1" aria-labelledby="w-fog.sixMonths" spellcheck="true">6 Months</textarea>
+  <button type="button" class="undo" hidden>Undo</button></div>
+</div>
+<div class="item" data-key="fog.year">
+  <div class="where" id="w-fog.year">Second line</div>
+  <div class="now">Year</div>
+  <div class="edit"><textarea rows="1" aria-labelledby="w-fog.year" spellcheck="true">Year</textarea>
+  <button type="button" class="undo" hidden>Undo</button></div>
+</div>
+<div class="item" data-key="fog.twoYears">
+  <div class="where" id="w-fog.twoYears">Second line</div>
+  <div class="now">2 Years</div>
+  <div class="edit"><textarea rows="1" aria-labelledby="w-fog.twoYears" spellcheck="true">2 Years</textarea>
+  <button type="button" class="undo" hidden>Undo</button></div>
+</div>
+<div class="item" data-key="fog.threeYears">
+  <div class="where" id="w-fog.threeYears">Second line</div>
+  <div class="now">3 Years</div>
+  <div class="edit"><textarea rows="1" aria-labelledby="w-fog.threeYears" spellcheck="true">3 Years</textarea>
+  <button type="button" class="undo" hidden>Undo</button></div>
+</div>
+<div class="item" data-key="fog.fiveYears">
+  <div class="where" id="w-fog.fiveYears">Second line</div>
+  <div class="now">5 Years</div>
+  <div class="edit"><textarea rows="1" aria-labelledby="w-fog.fiveYears" spellcheck="true">5 Years</textarea>
+  <button type="button" class="undo" hidden>Undo</button></div>
+</div>
+<div class="item" data-key="fog.all">
+  <div class="where" id="w-fog.all">By itself, on one line</div>
+  <div class="now">All Time</div>
+  <div class="edit"><textarea rows="1" aria-labelledby="w-fog.all" spellcheck="true">All Time</textarea>
+  <button type="button" class="undo" hidden>Undo</button></div>
+</div>
+<div class="item" data-key="fog.helpAll">
+  <div class="where" id="w-fog.helpAll">Tooltip on the slider at All Time</div>
+  <div class="now">Visited at any time</div>
+  <div class="edit"><textarea rows="1" aria-labelledby="w-fog.helpAll" spellcheck="true">Visited at any time</textarea>
+  <button type="button" class="undo" hidden>Undo</button></div>
+</div></section>
+<section><h2>Street panel</h2>
+<div class="item" data-key="street.visit">
+  <div class="where" id="w-street.visit">Under the number of days you were there, for one</div>
+  <div class="now">visit</div>
+  <div class="edit"><textarea rows="1" aria-labelledby="w-street.visit" spellcheck="true">visit</textarea>
+  <button type="button" class="undo" hidden>Undo</button></div>
+</div>
+<div class="item" data-key="street.visits">
+  <div class="where" id="w-street.visits">The same, for more than one. A ~ in front means some are inferred</div>
+  <div class="now">visits</div>
+  <div class="edit"><textarea rows="1" aria-labelledby="w-street.visits" spellcheck="true">visits</textarea>
+  <button type="button" class="undo" hidden>Undo</button></div>
+</div>
+<div class="item" data-key="street.photo">
+  <div class="where" id="w-street.photo">Under the number of photos, for one</div>
+  <div class="now">photo</div>
+  <div class="edit"><textarea rows="1" aria-labelledby="w-street.photo" spellcheck="true">photo</textarea>
+  <button type="button" class="undo" hidden>Undo</button></div>
+</div>
+<div class="item" data-key="street.photos">
+  <div class="where" id="w-street.photos">The same, for more than one</div>
+  <div class="now">photos</div>
+  <div class="edit"><textarea rows="1" aria-labelledby="w-street.photos" spellcheck="true">photos</textarea>
+  <button type="button" class="undo" hidden>Undo</button></div>
+</div>
+<div class="item" data-key="street.lastVisit">
+  <div class="where" id="w-street.lastVisit">Under the month you were last there</div>
+  <div class="now">last visit</div>
+  <div class="edit"><textarea rows="1" aria-labelledby="w-street.lastVisit" spellcheck="true">last visit</textarea>
+  <button type="button" class="undo" hidden>Undo</button></div>
+</div>
+<div class="item" data-key="street.close">
+  <div class="where" id="w-street.close">Tooltip on the x</div>
+  <div class="now">Close</div>
+  <div class="edit"><textarea rows="1" aria-labelledby="w-street.close" spellcheck="true">Close</textarea>
+  <button type="button" class="undo" hidden>Undo</button></div>
+</div></section>
+<section><h2>Photo viewer</h2>
+<div class="item" data-key="viewer.back">
+  <div class="where" id="w-viewer.back">Tooltip on the back button</div>
+  <div class="now">Back to the map</div>
+  <div class="edit"><textarea rows="1" aria-labelledby="w-viewer.back" spellcheck="true">Back to the map</textarea>
+  <button type="button" class="undo" hidden>Undo</button></div>
+</div>
+<div class="item" data-key="viewer.previous">
+  <div class="where" id="w-viewer.previous">Tooltip on the left arrow</div>
+  <div class="now">Previous Photo</div>
+  <div class="edit"><textarea rows="1" aria-labelledby="w-viewer.previous" spellcheck="true">Previous Photo</textarea>
+  <button type="button" class="undo" hidden>Undo</button></div>
+</div>
+<div class="item" data-key="viewer.next">
+  <div class="where" id="w-viewer.next">Tooltip on the right arrow</div>
+  <div class="now">Next Photo</div>
+  <div class="edit"><textarea rows="1" aria-labelledby="w-viewer.next" spellcheck="true">Next Photo</textarea>
+  <button type="button" class="undo" hidden>Undo</button></div>
+</div>
+<div class="item" data-key="viewer.more">
+  <div class="where" id="w-viewer.more">Tooltip on the … button</div>
+  <div class="now">More</div>
+  <div class="edit"><textarea rows="1" aria-labelledby="w-viewer.more" spellcheck="true">More</textarea>
+  <button type="button" class="undo" hidden>Undo</button></div>
+</div>
+<div class="item" data-key="viewer.share">
+  <div class="where" id="w-viewer.share">Tooltip on the share button</div>
+  <div class="now">Share</div>
+  <div class="edit"><textarea rows="1" aria-labelledby="w-viewer.share" spellcheck="true">Share</textarea>
+  <button type="button" class="undo" hidden>Undo</button></div>
+</div>
+<div class="item" data-key="viewer.copy">
+  <div class="where" id="w-viewer.copy">In the … menu, for photos</div>
+  <div class="now">Copy</div>
+  <div class="edit"><textarea rows="1" aria-labelledby="w-viewer.copy" spellcheck="true">Copy</textarea>
+  <button type="button" class="undo" hidden>Undo</button></div>
+</div>
+<div class="item" data-key="viewer.show">
+  <div class="where" id="w-viewer.show">In the … menu</div>
+  <div class="now">Show on Map</div>
+  <div class="edit"><textarea rows="1" aria-labelledby="w-viewer.show" spellcheck="true">Show on Map</textarea>
+  <button type="button" class="undo" hidden>Undo</button></div>
+</div>
+<div class="item" data-key="viewer.play">
+  <div class="where" id="w-viewer.play">In the … menu. Flies the map between that day’s photos</div>
+  <div class="now">Play This Day</div>
+  <div class="edit"><textarea rows="1" aria-labelledby="w-viewer.play" spellcheck="true">Play This Day</textarea>
+  <button type="button" class="undo" hidden>Undo</button></div>
+</div>
+<div class="item" data-key="viewer.exclude">
+  <div class="where" id="w-viewer.exclude">In the … menu. Hides the photo from Magrathea only</div>
+  <div class="now">Hide from Magrathea</div>
+  <div class="edit"><textarea rows="1" aria-labelledby="w-viewer.exclude" spellcheck="true">Hide from Magrathea</textarea>
+  <button type="button" class="undo" hidden>Undo</button></div>
+</div>
+<div class="item" data-key="viewer.position">
+  <div class="where" id="w-viewer.position">Position under the date in the photo viewer</div>
+  <div class="now">{5} of {20}</div>
+  <div class="edit"><textarea rows="1" aria-labelledby="w-viewer.position" spellcheck="true">{5} of {20}</textarea>
+  <button type="button" class="undo" hidden>Undo</button></div>
+</div>
+<div class="item" data-key="viewer.unavailable">
+  <div class="where" id="w-viewer.unavailable">If iCloud can’t provide the photo</div>
+  <div class="now">This photo isn’t available right now.</div>
+  <div class="edit"><textarea rows="1" aria-labelledby="w-viewer.unavailable" spellcheck="true">This photo isn’t available right now.</textarea>
+  <button type="button" class="undo" hidden>Undo</button></div>
+</div>
+<div class="item" data-key="viewer.videoUnavailable">
+  <div class="where" id="w-viewer.videoUnavailable">If iCloud can’t provide the video</div>
+  <div class="now">This video isn’t available right now.</div>
+  <div class="edit"><textarea rows="1" aria-labelledby="w-viewer.videoUnavailable" spellcheck="true">This video isn’t available right now.</textarea>
+  <button type="button" class="undo" hidden>Undo</button></div>
+</div>
+<div class="item" data-key="viewer.loading">
+  <div class="where" id="w-viewer.loading">VoiceOver label for the download indicator</div>
+  <div class="now">Loading</div>
+  <div class="edit"><textarea rows="1" aria-labelledby="w-viewer.loading" spellcheck="true">Loading</textarea>
+  <button type="button" class="undo" hidden>Undo</button></div>
+</div>
+<div class="item" data-key="flyby.position">
+  <div class="where" id="w-flyby.position">On the playback controls</div>
+  <div class="now">{1} of {16}</div>
+  <div class="edit"><textarea rows="1" aria-labelledby="w-flyby.position" spellcheck="true">{1} of {16}</textarea>
+  <button type="button" class="undo" hidden>Undo</button></div>
+</div></section>
+<section><h2>Menus</h2>
+<div class="item" data-key="menu.about">
+  <div class="where" id="w-menu.about">Magrathea menu</div>
+  <div class="now">About Magrathea</div>
+  <div class="edit"><textarea rows="1" aria-labelledby="w-menu.about" spellcheck="true">About Magrathea</textarea>
+  <button type="button" class="undo" hidden>Undo</button></div>
+</div>
+<div class="item" data-key="menu.import">
+  <div class="where" id="w-menu.import">File menu</div>
+  <div class="now">Import City…</div>
+  <div class="edit"><textarea rows="1" aria-labelledby="w-menu.import" spellcheck="true">Import City…</textarea>
+  <button type="button" class="undo" hidden>Undo</button></div>
+</div>
+<div class="item" data-key="menu.refresh">
+  <div class="where" id="w-menu.refresh">File menu</div>
+  <div class="now">Refresh Photo Library</div>
+  <div class="edit"><textarea rows="1" aria-labelledby="w-menu.refresh" spellcheck="true">Refresh Photo Library</textarea>
+  <button type="button" class="undo" hidden>Undo</button></div>
+</div>
+<div class="item" data-key="menu.restore">
+  <div class="where" id="w-menu.restore">File menu</div>
+  <div class="now">Restore Hidden Photos ({3})</div>
+  <div class="edit"><textarea rows="1" aria-labelledby="w-menu.restore" spellcheck="true">Restore Hidden Photos ({3})</textarea>
+  <button type="button" class="undo" hidden>Undo</button></div>
+</div></section>
+<section><h2>Importing a city</h2>
+<div class="item" data-key="import.open">
+  <div class="where" id="w-import.open">At the top of the file picker</div>
+  <div class="now">Choose a street pack made with Tools/cities.py or Tools/streets.py.</div>
+  <div class="edit"><textarea rows="1" aria-labelledby="w-import.open" spellcheck="true">Choose a street pack made with Tools/cities.py or Tools/streets.py.</textarea>
+  <button type="button" class="undo" hidden>Undo</button></div>
+</div>
+<div class="item" data-key="import.zoneTitle">
+  <div class="where" id="w-import.zoneTitle">Alert title</div>
+  <div class="now">Time zone for {Lyon}</div>
+  <div class="edit"><textarea rows="1" aria-labelledby="w-import.zoneTitle" spellcheck="true">Time zone for {Lyon}</textarea>
+  <button type="button" class="undo" hidden>Undo</button></div>
+</div>
+<div class="item" data-key="import.zoneBody">
+  <div class="where" id="w-import.zoneBody">Alert text</div>
+  <div class="now">Enter an IANA time zone identifier, such as Europe/Paris. No location is sent over the network.</div>
+  <div class="edit"><textarea rows="1" aria-labelledby="w-import.zoneBody" spellcheck="true">Enter an IANA time zone identifier, such as Europe/Paris. No location is sent over the network.</textarea>
+  <button type="button" class="undo" hidden>Undo</button></div>
+</div>
+<div class="item" data-key="import.zoneWrong">
+  <div class="where" id="w-import.zoneWrong">If it isn’t a time zone</div>
+  <div class="now">That time zone was not recognized. Enter an IANA identifier, such as Europe/Paris.</div>
+  <div class="edit"><textarea rows="1" aria-labelledby="w-import.zoneWrong" spellcheck="true">That time zone was not recognized. Enter an IANA identifier, such as Europe/Paris.</textarea>
+  <button type="button" class="undo" hidden>Undo</button></div>
+</div>
+<div class="item" data-key="import.confirm">
+  <div class="where" id="w-import.confirm">Alert button</div>
+  <div class="now">Import</div>
+  <div class="edit"><textarea rows="1" aria-labelledby="w-import.confirm" spellcheck="true">Import</textarea>
+  <button type="button" class="undo" hidden>Undo</button></div>
+</div>
+<div class="item" data-key="import.badFile">
+  <div class="where" id="w-import.badFile">If the file can’t be read</div>
+  <div class="now">Choose a nonempty JSON file smaller than 256 MB.</div>
+  <div class="edit"><textarea rows="1" aria-labelledby="w-import.badFile" spellcheck="true">Choose a nonempty JSON file smaller than 256 MB.</textarea>
+  <button type="button" class="undo" hidden>Undo</button></div>
+</div>
+<div class="item" data-key="import.badStreets">
+  <div class="where" id="w-import.badStreets">If the file isn’t a city</div>
+  <div class="now">The file does not contain valid city-sized street geometry.</div>
+  <div class="edit"><textarea rows="1" aria-labelledby="w-import.badStreets" spellcheck="true">The file does not contain valid city-sized street geometry.</textarea>
+  <button type="button" class="undo" hidden>Undo</button></div>
+</div></section>
+<section><h2>About window</h2>
+<div class="item" data-key="about.name">
+  <div class="where" id="w-about.name">Title</div>
+  <div class="now">Magrathea</div>
+  <div class="edit"><textarea rows="1" aria-labelledby="w-about.name" spellcheck="true">Magrathea</textarea>
+  <button type="button" class="undo" hidden>Undo</button></div>
+</div>
+<div class="item" data-key="about.version">
+  <div class="where" id="w-about.version">Under the title</div>
+  <div class="now">Version {2.0} · Preview</div>
+  <div class="edit"><textarea rows="1" aria-labelledby="w-about.version" spellcheck="true">Version {2.0} · Preview</textarea>
+  <button type="button" class="undo" hidden>Undo</button></div>
+</div>
+<div class="item" data-key="about.company">
+  <div class="where" id="w-about.company">Bold line</div>
+  <div class="now">Caffeinated Cocoa Software</div>
+  <div class="edit"><textarea rows="1" aria-labelledby="w-about.company" spellcheck="true">Caffeinated Cocoa Software</textarea>
+  <button type="button" class="undo" hidden>Undo</button></div>
+</div>
+<div class="item" data-key="about.tagline">
+  <div class="where" id="w-about.tagline">Under it</div>
+  <div class="now">From Mac OS X Tiger to today, one photo at a time.</div>
+  <div class="edit"><textarea rows="1" aria-labelledby="w-about.tagline" spellcheck="true">From Mac OS X Tiger to today, one photo at a time.</textarea>
+  <button type="button" class="undo" hidden>Undo</button></div>
+</div>
+<div class="item" data-key="about.archive">
+  <div class="where" id="w-about.archive">Button that opens the 2007 website</div>
+  <div class="now">Visit Magrathea 0.4 · June 2007</div>
+  <div class="edit"><textarea rows="1" aria-labelledby="w-about.archive" spellcheck="true">Visit Magrathea 0.4 · June 2007</textarea>
+  <button type="button" class="undo" hidden>Undo</button></div>
+</div>
+<div class="item" data-key="about.copyright">
+  <div class="where" id="w-about.copyright">Bottom</div>
+  <div class="now">© 2007–2026 Caffeinated Cocoa Software</div>
+  <div class="edit"><textarea rows="1" aria-labelledby="w-about.copyright" spellcheck="true">© 2007–2026 Caffeinated Cocoa Software</textarea>
+  <button type="button" class="undo" hidden>Undo</button></div>
+</div></section>
+<section><h2>Read aloud by VoiceOver</h2>
+<div class="item" data-key="voice.range">
+  <div class="where" id="w-voice.range">The time slider</div>
+  <div class="now">Time range</div>
+  <div class="edit"><textarea rows="1" aria-labelledby="w-voice.range" spellcheck="true">Time range</textarea>
+  <button type="button" class="undo" hidden>Undo</button></div>
+</div>
+<div class="item" data-key="voice.home">
+  <div class="where" id="w-voice.home">The house on your home city</div>
+  <div class="now">Home</div>
+  <div class="edit"><textarea rows="1" aria-labelledby="w-voice.home" spellcheck="true">Home</textarea>
+  <button type="button" class="undo" hidden>Undo</button></div>
+</div>
+<div class="item" data-key="voice.preview">
+  <div class="where" id="w-voice.preview">A thumbnail that couldn’t load</div>
+  <div class="now">Preview unavailable</div>
+  <div class="edit"><textarea rows="1" aria-labelledby="w-voice.preview" spellcheck="true">Preview unavailable</textarea>
+  <button type="button" class="undo" hidden>Undo</button></div>
+</div>
+<div class="item" data-key="voice.back">
+  <div class="where" id="w-voice.back">The viewer’s back button</div>
+  <div class="now">Back</div>
+  <div class="edit"><textarea rows="1" aria-labelledby="w-voice.back" spellcheck="true">Back</textarea>
+  <button type="button" class="undo" hidden>Undo</button></div>
+</div>
+<div class="item" data-key="voice.flyby">
+  <div class="where" id="w-voice.flyby">Playback buttons</div>
+  <div class="now">Previous, Play, Pause, Next, Stop</div>
+  <div class="edit"><textarea rows="1" aria-labelledby="w-voice.flyby" spellcheck="true">Previous, Play, Pause, Next, Stop</textarea>
+  <button type="button" class="undo" hidden>Undo</button></div>
+</div></section>
+<section class="keep"><h2>Anything else?</h2>
+<textarea id="notes" aria-label="Other notes" placeholder="Tone, words to avoid, things that are missing…"></textarea></section>
+</main>
+<dialog id="done" aria-labelledby="done-title">
+  <h2 id="done-title" style="margin-top:0"></h2>
+  <textarea readonly aria-label="Your edits"></textarea>
+  <button type="button" class="main" onclick="this.closest('dialog').close()">Done</button>
+</dialog>
+<script>
+const original = {"welcome.title": "Magrathea", "welcome.body": "Rediscover photos from each city you’ve visited.", "welcome.points": "Trips map your travels around the world.\nAdventures retrace your journeys across a city.\nFog shows where to explore next.", "welcome.connect": "Allow Photos Access", "welcome.settings": "Open Settings", "welcome.privacy": "Your photos never leave your Mac.", "welcome.permission": "Magrathea shows your photos on an interactive map. It does not modify anything in your Photos Library.", "sidebar.search": "Search", "sidebar.explored": "Explored", "sidebar.trips": "{8} trips • {Jul 2012 – Aug 2017}, or {2} trips • Past {2 Years}", "city.subtitle": "{1,284} photos • {May 2013 – Sep 2026}", "city.viewTrips": "View All {12} Trips", "city.also": "Also {Boston}", "sidebar.ringHelp": "Streets near where you’ve walked. Livelier areas count more.", "sidebar.noCity": "Choose a city", "sidebar.loading": "Loading", "sidebar.noPhotos": "No Photos", "sidebar.cities": "Cities", "sidebar.regions": "California, West, Midwest & East, Latin America, Europe…", "sidebar.elsewhere": "Elsewhere", "totals.cities": "Cities", "totals.trips": "Trips", "totals.adventures": "Adventures", "totals.period": "Past {2 Years}", "trips.empty": "No trips in this time range.", "trips.picked": "{3} trips", "trips.back": "Back to Trips", "trips.adventure": "Back to Trip", "trips.photos": "Photos", "trips.otherPlaces": "Other Places", "adventures.empty": "No adventures in this time range.", "sidebar.now": "{Jun 2010} – Now", "sidebar.credit": "Streets © OpenStreetMap", "search.none": "No places found.", "panel.noPhotos": "No photos from the past {month}.", "search.noPhotos": "No photos found.", "search.everywhere": "Everywhere", "search.photos": "photos", "search.unnamed": "Place", "adventures.back": "Back", "adventures.atPlace": "Adventures", "adventures.viewAll": "View All {24} Adventures", "adventures.loading": "Finding adventures…", "adventures.week": "Past Week", "adventures.month": "Past Month", "adventures.date": "Today, Yesterday, Last {Saturday}", "progress.loading": "Loading", "progress.reading": "{5,000} of {80,000} photos", "progress.opening": "Loading Photos", "progress.updating": "Updating Map", "error.title": "Couldn’t update your map", "error.retry": "Try Again", "error.cancel": "Cancel", "fog.past": "Past", "fog.month": "Month", "fog.sixMonths": "6 Months", "fog.year": "Year", "fog.twoYears": "2 Years", "fog.threeYears": "3 Years", "fog.fiveYears": "5 Years", "fog.all": "All Time", "fog.helpAll": "Visited at any time", "street.visit": "visit", "street.visits": "visits", "street.photo": "photo", "street.photos": "photos", "street.lastVisit": "last visit", "street.close": "Close", "viewer.back": "Back to the map", "viewer.previous": "Previous Photo", "viewer.next": "Next Photo", "viewer.more": "More", "viewer.share": "Share", "viewer.copy": "Copy", "viewer.show": "Show on Map", "viewer.play": "Play This Day", "viewer.exclude": "Hide from Magrathea", "viewer.position": "{5} of {20}", "viewer.unavailable": "This photo isn’t available right now.", "viewer.videoUnavailable": "This video isn’t available right now.", "viewer.loading": "Loading", "flyby.position": "{1} of {16}", "menu.about": "About Magrathea", "menu.import": "Import City…", "menu.refresh": "Refresh Photo Library", "menu.restore": "Restore Hidden Photos ({3})", "import.open": "Choose a street pack made with Tools/cities.py or Tools/streets.py.", "import.zoneTitle": "Time zone for {Lyon}", "import.zoneBody": "Enter an IANA time zone identifier, such as Europe/Paris. No location is sent over the network.", "import.zoneWrong": "That time zone was not recognized. Enter an IANA identifier, such as Europe/Paris.", "import.confirm": "Import", "import.badFile": "Choose a nonempty JSON file smaller than 256 MB.", "import.badStreets": "The file does not contain valid city-sized street geometry.", "about.name": "Magrathea", "about.version": "Version {2.0} · Preview", "about.company": "Caffeinated Cocoa Software", "about.tagline": "From Mac OS X Tiger to today, one photo at a time.", "about.archive": "Visit Magrathea 0.4 · June 2007", "about.copyright": "© 2007–2026 Caffeinated Cocoa Software", "voice.range": "Time range", "voice.home": "Home", "voice.preview": "Preview unavailable", "voice.back": "Back", "voice.flyby": "Previous, Play, Pause, Next, Stop"}, store = 'magrathea-copy', items = [...document.querySelectorAll('.item')], notes = document.querySelector('#notes')
+let saved = {}
+try { saved = JSON.parse(localStorage.getItem(store)) ?? {} } catch {}
+const edits = () => items.map(i => [i.dataset.key, i.querySelector('textarea').value]).filter(([k, v]) => v !== original[k])
+function update() {
+  for (const item of items) {
+    const changed = item.querySelector('textarea').value !== original[item.dataset.key]
+    item.classList.toggle('edited', changed)
+    item.querySelector('.undo').hidden = !changed
+  }
+  const n = edits().length
+  document.querySelector('#count').textContent = n ? `${n} ${n === 1 ? 'edit' : 'edits'}` : 'No edits yet'
+  try { localStorage.setItem(store, JSON.stringify({ ...Object.fromEntries(edits()), notes: notes.value })) } catch {}
+}
+for (const item of items) {
+  const box = item.querySelector('textarea'), key = item.dataset.key
+  if (key in saved) box.value = saved[key]
+  box.addEventListener('input', update)
+  item.querySelector('.undo').addEventListener('click', () => { box.value = original[key]; update(); box.focus() })
+}
+notes.value = saved.notes ?? ''
+notes.addEventListener('input', update)
+document.querySelector('#only').addEventListener('change', e => document.body.classList.toggle('only', e.target.checked))
+document.querySelector('#copy').addEventListener('click', async () => {
+  const lines = edits().map(([k, v]) => `[${k}]\nWas: ${original[k]}\nNow: ${v.trim() ? v : '(remove)'}`)
+  if (notes.value.trim()) lines.push(`[notes]\n${notes.value.trim()}`)
+  const dialog = document.querySelector('#done'), box = dialog.querySelector('textarea'), title = dialog.querySelector('h2')
+  box.value = lines.length ? 'Copy edits for Magrathea\n\n' + lines.join('\n\n') : ''
+  dialog.showModal()
+  if (!lines.length) { title.textContent = 'No edits yet'; return }
+  box.select()
+  let copied = false
+  try { await navigator.clipboard.writeText(box.value); copied = true } catch { copied = document.execCommand('copy') }
+  title.textContent = copied ? 'Copied. Paste this into our chat.' : 'Press ⌘C to copy, then paste into our chat.'
+})
+update()
+</script>
+</html>
